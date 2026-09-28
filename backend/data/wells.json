@@ -1,4 +1,120 @@
 {
-  "wells": []
+  "dataset_label": "Synthetic prototype well-state dataset for SIH26120",
+  "data_notice": "All values are synthetic prototype assumptions for demonstration, not measured Baghewala operating data.",
+  "wells": [
+    {
+      "well_id": "BGW-07",
+      "operating_phase": "PRODUCTION",
+      "timestamp": "2024-06-01T10:00:00Z",
+      "reservoir": {
+        "current_temperature_C": 62.5,
+        "initial_temperature_C": 47.0,
+        "days_since_steam_injection": 12,
+        "reservoir_pressure_psi": 180
+      },
+      "fluid_properties": {
+        "api_gravity": 18.0,
+        "viscosity_cp_at_current_temp": 850,
+        "water_cut_pct": 15
+      },
+      "wellbore": {
+        "fluid_level_m": 320,
+        "pump_depth_m": 450
+      },
+      "srp_current": {
+        "spm": 5.0,
+        "stroke_length_m": 2.5,
+        "pump_load_pct": 78,
+        "energy_consumption_kwh_day": 42
+      },
+      "css_history": {
+        "last_steam_rate_tph": 18,
+        "last_injection_duration_hr": 8,
+        "last_steam_temperature_C": 240,
+        "last_injection_pressure_MPa": 3.5,
+        "last_soak_duration_hr": 48,
+        "last_cycle_SOR": 3.8
+      },
+      "production": {
+        "current_rate_bopd": 6.2,
+        "cumulative_this_cycle_bbl": 210
+      }
+    },
+    {
+      "well_id": "BGW-12",
+      "operating_phase": "SOAK",
+      "timestamp": "2024-06-01T10:00:00Z",
+      "reservoir": {
+        "current_temperature_C": 95.0,
+        "initial_temperature_C": 48.0,
+        "days_since_steam_injection": 3,
+        "reservoir_pressure_psi": 210
+      },
+      "fluid_properties": {
+        "api_gravity": 17.5,
+        "viscosity_cp_at_current_temp": 180,
+        "water_cut_pct": 20
+      },
+      "wellbore": {
+        "fluid_level_m": 150,
+        "pump_depth_m": 420
+      },
+      "srp_current": {
+        "spm": 3.5,
+        "stroke_length_m": 2.2,
+        "pump_load_pct": 55,
+        "energy_consumption_kwh_day": 30
+      },
+      "css_history": {
+        "last_steam_rate_tph": 15,
+        "last_injection_duration_hr": 6,
+        "last_steam_temperature_C": 225,
+        "last_injection_pressure_MPa": 2.6,
+        "last_soak_duration_hr": 36,
+        "last_cycle_SOR": 3.1
+      },
+      "production": {
+        "current_rate_bopd": 12.5,
+        "cumulative_this_cycle_bbl": 40
+      }
+    },
+    {
+      "well_id": "BGW-21",
+      "operating_phase": "PRODUCTION",
+      "timestamp": "2024-06-01T10:00:00Z",
+      "reservoir": {
+        "current_temperature_C": 88.0,
+        "initial_temperature_C": 47.5,
+        "days_since_steam_injection": 8,
+        "reservoir_pressure_psi": 205
+      },
+      "fluid_properties": {
+        "api_gravity": 18.5,
+        "viscosity_cp_at_current_temp": 260,
+        "water_cut_pct": 18
+      },
+      "wellbore": {
+        "fluid_level_m": 140,
+        "pump_depth_m": 430
+      },
+      "srp_current": {
+        "spm": 3.0,
+        "stroke_length_m": 2.0,
+        "pump_load_pct": 52,
+        "energy_consumption_kwh_day": 26
+      },
+      "css_history": {
+        "last_steam_rate_tph": 14,
+        "last_injection_duration_hr": 6,
+        "last_steam_temperature_C": 215,
+        "last_injection_pressure_MPa": 2.3,
+        "last_soak_duration_hr": 30,
+        "last_cycle_SOR": 3.0
+      },
+      "production": {
+        "current_rate_bopd": 9.8,
+        "cumulative_this_cycle_bbl": 95
+      }
+    }
+  ]
 }
-
