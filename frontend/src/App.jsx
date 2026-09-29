@@ -131,9 +131,9 @@ function Results({ res }) {
 }
 
 function Optimization({ opt, params }) {
-  const o = opt.optimal_parameters || {}
-  const imp = opt.improvement_vs_current
-  const pred = opt.predicted || opt.predicted_result
+  const o = opt.optimization?.optimal_params || {}
+  const imp = opt.optimization?.improvement_vs_current
+  const pred = opt.optimization?.predicted_result
   return (
     <div className="optgrid">
       <div>
