@@ -4,6 +4,11 @@
   "wells": [
     {
       "well_id": "BGW-07",
+      "latitude": 27.8054,
+      "longitude": 72.0187,
+      "status": "PRODUCTION",
+      "data_source": "synthetic",
+      "coordinate_type": "synthetic",
       "operating_phase": "PRODUCTION",
       "timestamp": "2024-06-01T10:00:00Z",
       "reservoir": {
@@ -42,6 +47,11 @@
     },
     {
       "well_id": "BGW-12",
+      "latitude": 27.8268,
+      "longitude": 72.0412,
+      "status": "SOAK",
+      "data_source": "synthetic",
+      "coordinate_type": "synthetic",
       "operating_phase": "SOAK",
       "timestamp": "2024-06-01T10:00:00Z",
       "reservoir": {
@@ -80,6 +90,11 @@
     },
     {
       "well_id": "BGW-21",
+      "latitude": 27.7831,
+      "longitude": 72.0635,
+      "status": "PRODUCTION",
+      "data_source": "synthetic",
+      "coordinate_type": "synthetic",
       "operating_phase": "PRODUCTION",
       "timestamp": "2024-06-01T10:00:00Z",
       "reservoir": {

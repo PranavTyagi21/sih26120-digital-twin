@@ -21,3 +21,7 @@ def get_well_by_id(well_id: str) -> dict[str, Any] | None:
             return well
 
     return None
+
+
+def get_all_wells() -> list[dict[str, Any]]:
+    return load_wells()

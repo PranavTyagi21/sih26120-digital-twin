@@ -1,7 +1,12 @@
 from typing import Any
 
-from digital_twin_model import predict_css, predict_srp, validate_well_state
-from domain_constraints import UNITS, validate_css, validate_durations, validate_srp
+from api_interface import api_predict_css, api_predict_srp
+from domain_constraints import (
+    UNITS,
+    validate_css,
+    validate_durations,
+    validate_srp,
+)
 
 
 def _ensure_allowed_parameters(
@@ -34,6 +39,7 @@ def _build_css_parameters(
         parameter_overrides,
         set(css_parameters),
     )
+
     css_parameters.update(parameter_overrides)
 
     return css_parameters
@@ -54,9 +60,23 @@ def _build_srp_parameters(
         parameter_overrides,
         set(srp_parameters),
     )
+
     srp_parameters.update(parameter_overrides)
 
     return srp_parameters
+
+
+def _handle_model_response(response: dict[str, Any]) -> dict[str, Any]:
+    if response.get("status") != "ok":
+        message = response.get("message", "Model execution failed.")
+
+        missing_fields = response.get("missing_fields")
+        if missing_fields:
+            message = f"{message} Missing fields: {', '.join(missing_fields)}"
+
+        raise ValueError(message)
+
+    return response
 
 
 def run_simulation(
@@ -64,10 +84,6 @@ def run_simulation(
     operation_type: str,
     parameter_overrides: dict[str, float],
 ) -> dict[str, Any]:
-    is_valid, reason = validate_well_state(well_state)
-
-    if not is_valid:
-        raise ValueError(reason)
 
     if operation_type == "CSS":
         parameters_used = _build_css_parameters(
@@ -80,6 +96,7 @@ def run_simulation(
             parameters_used["steam_temperature_C"],
             parameters_used["injection_pressure_MPa"],
         )
+
         if not is_valid:
             raise ValueError(reason)
 
@@ -87,10 +104,14 @@ def run_simulation(
             parameters_used["injection_duration_hr"],
             parameters_used["soak_duration_hr"],
         )
+
         if not is_valid:
             raise ValueError(reason)
 
-        prediction = predict_css(well_state, parameters_used)
+        model_response = api_predict_css(
+            well_state,
+            parameters_used,
+        )
 
     elif operation_type == "SRP":
         parameters_used = _build_srp_parameters(
@@ -103,19 +124,25 @@ def run_simulation(
             parameters_used["stroke_length_m"],
             well_state["srp_current"]["pump_load_pct"],
         )
+
         if not is_valid:
             raise ValueError(reason)
 
-        prediction = predict_srp(well_state, parameters_used)
+        model_response = api_predict_srp(
+            well_state,
+            parameters_used,
+        )
 
     else:
         raise ValueError("operation_type must be CSS or SRP.")
+
+    model_response = _handle_model_response(model_response)
 
     return {
         "well_id": well_state["well_id"],
         "operation_type": operation_type,
         "parameters_used": parameters_used,
-        "prediction": prediction,
+        "prediction": model_response,
         "units": UNITS,
         "data_notice": "Model outputs use synthetic data and prototype assumptions.",
     }

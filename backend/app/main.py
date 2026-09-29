@@ -1,15 +1,21 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.schemas import OptimizationRequest, SimulationRequest
 from app.services.optimization_service import run_optimization
-from app.schemas import SimulationRequest
 from app.services.simulation_service import run_simulation
-from app.services.well_service import get_well_by_id
-
-
+from app.services.well_service import get_all_wells, get_well_by_id
 app = FastAPI(
     title="SIH26120 Well Optimization API",
     version="0.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -17,6 +23,9 @@ app = FastAPI(
 def health_check() -> dict[str, str]:
     return {"status": "ok", "service": "sih26120-backend"}
 
+@app.get("/wells")
+def get_wells():
+    return {"wells": get_all_wells()}
 
 @app.get("/well/{well_id}")
 def get_well(well_id: str):

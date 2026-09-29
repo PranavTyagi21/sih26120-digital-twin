@@ -1,12 +1,24 @@
 from typing import Any
 
-from digital_twin_model import (
-    get_recommendation,
-    optimize_css,
-    optimize_srp,
-    validate_well_state,
+from api_interface import (
+    api_get_recommendation,
+    api_optimize_css,
+    api_optimize_srp,
 )
 from domain_constraints import UNITS
+
+
+def _handle_model_response(response: dict[str, Any]) -> dict[str, Any]:
+    if response.get("status") != "ok":
+        message = response.get("message", "Model execution failed.")
+
+        missing_fields = response.get("missing_fields")
+        if missing_fields:
+            message = f"{message} Missing fields: {', '.join(missing_fields)}"
+
+        raise ValueError(message)
+
+    return response
 
 
 def run_optimization(
@@ -14,26 +26,36 @@ def run_optimization(
     operation_type: str,
     objective: str,
 ) -> dict[str, Any]:
-    is_valid, reason = validate_well_state(well_state)
-
-    if not is_valid:
-        raise ValueError(reason)
 
     if operation_type == "CSS":
-        optimization = optimize_css(
+        optimization = api_optimize_css(
             well_state,
             objective=objective,
         )
+
+        optimization = _handle_model_response(optimization)
+
         recommendation = {
             "recommended_action": "Use the optimized CSS parameters.",
             "optimal_params": optimization["optimal_params"],
             "data_tag": "MODEL_OUTPUT",
         }
+
         objective_used = objective
 
     elif operation_type == "SRP":
-        optimization = optimize_srp(well_state)
-        recommendation = get_recommendation(well_state)
+        optimization = api_optimize_srp(
+            well_state,
+        )
+
+        optimization = _handle_model_response(optimization)
+
+        recommendation = api_get_recommendation(
+            well_state,
+        )
+
+        recommendation = _handle_model_response(recommendation)
+
         objective_used = "maximize_production_with_safety_limits"
 
     else:
